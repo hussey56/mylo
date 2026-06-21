@@ -11,7 +11,7 @@ const homeCard = () => {
     "🤝 Oppurtunities",
   ];
   return (
-    <View className="bg-white w-full rounded-2xl p-4 gap-y-1 border-gray-900 border-[0.25px] overflow-hidden relative">
+    <View className="bg-white w-full rounded-2xl p-4 gap-y-1 border-gray-900 border-[0.25px] overflow-hidden relative ">
       <Text className="text-gray-500 text-md font-sans-bold uppercase">
         What we offer
       </Text>
@@ -22,7 +22,7 @@ const homeCard = () => {
         {badges.map((badge) => (
           <Badge
             key={badge}
-            variant="outline"
+            variant="secondary"
             style={{
               paddingHorizontal: 8,
               paddingVertical: 4,
@@ -36,14 +36,14 @@ const homeCard = () => {
       <View
         className="absolute top-0 right-0 w-40 h-40 rounded-full opacity-10"
         style={{
-          backgroundColor: "#162a2e68",
+          backgroundColor: "#162a2e8e",
           transform: [{ translateX: 40 }, { translateY: -20 }],
         }}
       />
       <View
         className="absolute bottom-0 left-0 w-40 h-40 rounded-full opacity-10"
         style={{
-          backgroundColor: "#3c4c5060",
+          backgroundColor: "#3c4c508b",
           transform: [{ translateX: -30 }, { translateY: 40 }],
         }}
       />

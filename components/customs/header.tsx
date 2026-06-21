@@ -12,7 +12,9 @@ const HeaderComponent = () => {
         <Ionicons name="person-outline" size={24} color="#ea7a535" />
       </TouchableOpacity>
 
-      <Text className="text-2xl font-sans-extrabold uppercase">Mylo</Text>
+      <Text className="text-2xl font-sans-extrabold uppercase  text-white">
+        Mylo
+      </Text>
 
       <TouchableOpacity
         className="w-12 h-12 rounded-full bg-white items-center justify-center"
