@@ -20,7 +20,7 @@ export const CONTRACT_TYPES: {
     id: "rental",
     label: "Rental / Lease",
     emoji: "home",
-    color: "#4ed123e2",
+    color: "black",
     description: "Property & housing contracts",
   },
   {
@@ -48,7 +48,7 @@ export const CONTRACT_TYPES: {
     id: "nda",
     label: "NDA",
     emoji: "lock",
-    color: "pink",
+    color: "red",
     description: "Non-disclosure agreements",
   },
   {

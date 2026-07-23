@@ -28,7 +28,7 @@ export default function RootLayout() {
           headerShown: false,
         }}
       />
-      <StatusBar style="light" />
+      <StatusBar style="auto" />
     </ThemeProvider>
   );
 }

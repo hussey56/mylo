@@ -4,7 +4,9 @@ import { BottomSheet, useBottomSheet } from "@/components/ui/bottom-sheet";
 import { Button } from "@/components/ui/button";
 import { FilePicker, SelectedFile } from "@/components/ui/file-picker";
 import { CONTRACT_TYPES, ContractType } from "@/constants";
+import { useAnalysisStore } from "@/store/analyze-store";
 import { AntDesign, FontAwesome, Ionicons } from "@expo/vector-icons";
+import { router } from "expo-router";
 import { styled } from "nativewind";
 import { useState } from "react";
 import {
@@ -15,13 +17,12 @@ import {
   View,
 } from "react-native";
 import { SafeAreaView as RNSafeAreaView } from "react-native-safe-area-context";
-
 const SafeAreaView = styled(RNSafeAreaView);
 export default function Index() {
   const [selectedType, setSelectedType] = useState<ContractType | null>(null);
   const [selectedFile, setSelectedFile] = useState<SelectedFile[]>([]);
   const [error, setError] = useState("");
-
+  const { setFile } = useAnalysisStore();
   const { isVisible, open, close } = useBottomSheet();
 
   return (
@@ -34,13 +35,17 @@ export default function Index() {
         <View className="flex-row  items-center gap-3 ">
           <AntDesign name="aim" size={20} color="grey" />
 
-          <Text className="text-lg font-sans-semibold uppercase tracking-[1px] text-gray-300">
+          <Text className="text-lg font-sans-semibold uppercase tracking-[1px] text-gray-200">
             Select Contract Type
           </Text>
         </View>
         {selectedType && (
-          <Pressable onPress={open} className="p-1 rounded-full bg-white/10">
-            <Ionicons name="information-circle-sharp" size={22} color="red" />
+          <Pressable onPress={open} className="p-1 rounded-full bg-white/20">
+            <Ionicons
+              name="information-circle-sharp"
+              size={22}
+              color="#e2e0e0c1"
+            />
           </Pressable>
         )}
       </View>
@@ -61,19 +66,23 @@ export default function Index() {
                 className={`${isSelected ? "bg-black" : "bg-gray-100 "} rounded-xl p-3 text-center`}
                 style={{
                   borderWidth: 1,
-                  borderColor: isSelected ? "#fbfbfbc1" : "#29282828",
+                  borderColor: isSelected ? "#6b6a6ac1" : "#29282828",
                   minWidth: "47%",
                   flex: 1,
                 }}
               >
                 <Text className="text-2xl mb-1 text-center">
-                  <FontAwesome name={type.emoji} size={30} color={type.color} />
+                  <FontAwesome
+                    name={type.emoji}
+                    size={30}
+                    color={isSelected ? "#b8b6b6c1" : type.color}
+                  />
                 </Text>
 
                 <Text
                   className={`${isSelected ? "text-white" : "text-black"} text-lg text-center`}
                   style={{
-                    fontFamily: isSelected ? "sans-bold" : "sans-semibold",
+                    fontFamily: isSelected ? "sans-semibold" : "sans-medium",
                   }}
                 >
                   {type.label}
@@ -98,7 +107,7 @@ export default function Index() {
         enableBackdropDismiss={false}
       >
         <View style={{ gap: 12, marginTop: -5 }}>
-          <Text style={{ fontSize: 14, color: "#333" }}>
+          <Text style={{ fontSize: 14, color: "#100b0b" }}>
             Please select a {selectedType} contract to upload. Supported formats
             are PDF, DOC, DOCX, and TXT. The maximum file size allowed is 15MB.
           </Text>
@@ -176,7 +185,14 @@ export default function Index() {
               <Button
                 variant="success"
                 onPress={() => {
-                  setSelectedFile([]);
+                  setFile(
+                    selectedFile[0].uri,
+                    selectedFile[0].name,
+                    selectedFile[0].size!,
+                  );
+                  router.push("/(screens)/loading");
+                  // setSelectedType(null);
+                  // setSelectedFile([]);
                   close();
                 }}
               >
