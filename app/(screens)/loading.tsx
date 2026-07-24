@@ -42,21 +42,21 @@ export default function PdfProcessingScreen({
     return "pending";
   };
   return (
-    <SafeAreaView className="bg-[#171515] flex-1 p-4">
-      <View className="flex-row items-center justify-center px-3 py-4 mt-4">
-        <Text className="text-2xl font-sans-extrabold uppercase text-white">
+    <SafeAreaView className="bg-white flex-1 p-4">
+      <View className="flex-row items-center justify-center px-3 py-4 mt-6">
+        <Text className="text-3xl font-sans-extrabold uppercase text-black">
           Mylo
         </Text>
       </View>
       <View className="flex-1 items-center justify-center px-6">
         <View className="items-center mb-10">
-          <View className="w-18 h-18 rounded-full bg-white border border-gray-800 items-center justify-center mb-3">
-            <Ionicons name="document-text-outline" size={30} color="black" />
+          <View className="w-20 h-20 rounded-full bg-black border border-gray-800 items-center justify-center mb-3">
+            <Ionicons name="document-text-outline" size={30} color="white" />
           </View>
-          <Text className="text-white text-base font-sans-medium">
+          <Text className="text-black text-base font-sans-medium">
             {fileName}
           </Text>
-          <Text className="text-gray-500 text-sm mt-1 font-sans-light">
+          <Text className="text-gray-600 text-sm mt-1 font-sans-light">
             {fileSize} ·{" "}
             {isError ? "failed" : isDone ? "ready" : "analyzing document"}
           </Text>
@@ -73,11 +73,11 @@ export default function PdfProcessingScreen({
         </View>
 
         {isError ? (
-          <Text className="text-red-500 text-sm mt-8 font-sans-medium">
+          <Text className="text-red-700 text-sm mt-8 font-sans-medium">
             {error}
           </Text>
         ) : (
-          <Text className="text-gray-500 text-sm mt-8 font-sans-medium">
+          <Text className="text-gray-700 text-sm mt-8 font-sans-medium">
             {isDone ? "All done" : "This usually takes under a minute"}
           </Text>
         )}
@@ -116,17 +116,17 @@ function StepRow({ label, status }: { label: string; status: StepStatus }) {
 
   const circleClasses =
     status === "done"
-      ? "w-[22px] h-[22px] rounded-full bg-gray-100 items-center justify-center"
+      ? "w-[22px] h-[22px] rounded-full bg-gray-800 items-center justify-center"
       : status === "active"
         ? "w-[22px] h-[22px] rounded-full border-[1.5px] border-white items-center justify-center"
         : "w-[22px] h-[22px] rounded-full border-[1.5px] border-gray-700 items-center justify-center";
 
   const labelClasses =
     status === "pending"
-      ? "text-gray-600 text-sm"
+      ? "text-gray-800 text-sm"
       : status === "active"
-        ? "text-white text-sm font-sans-medium"
-        : "text-gray-400 text-sm font-sans-regular line-through";
+        ? "text-black text-sm font-sans-medium"
+        : "text-gray-600 text-sm font-sans-regular line-through";
 
   return (
     <View className="flex-row items-center gap-3 mb-4">
@@ -138,10 +138,10 @@ function StepRow({ label, status }: { label: string; status: StepStatus }) {
         className={circleClasses}
       >
         {status === "done" && (
-          <Ionicons name="checkmark" size={13} color="#000000" />
+          <Ionicons name="checkmark" size={13} color="white" />
         )}
         {status === "active" && (
-          <ActivityIndicator size="small" color="white" />
+          <ActivityIndicator size="small" color="black" />
         )}
       </Animated.View>
       <Text className={labelClasses}>{label}</Text>

@@ -19,14 +19,16 @@ import {
 import { SafeAreaView as RNSafeAreaView } from "react-native-safe-area-context";
 const SafeAreaView = styled(RNSafeAreaView);
 export default function Index() {
-  const [selectedType, setSelectedType] = useState<ContractType | null>(null);
+  const [selectedType, setSelectedType] = useState<ContractType | null>(
+    CONTRACT_TYPES[0].id,
+  );
   const [selectedFile, setSelectedFile] = useState<SelectedFile[]>([]);
   const [error, setError] = useState("");
   const { setFile } = useAnalysisStore();
   const { isVisible, open, close } = useBottomSheet();
 
   return (
-    <SafeAreaView className="bg-[#171515] flex-1 p-4">
+    <SafeAreaView className="bg-white flex-1 p-4">
       <HeaderComponent />
       <View className="px-3 mt-3">
         <HomeCard />
@@ -35,16 +37,16 @@ export default function Index() {
         <View className="flex-row  items-center gap-3 ">
           <AntDesign name="aim" size={20} color="grey" />
 
-          <Text className="text-lg font-sans-semibold uppercase tracking-[1px] text-gray-200">
-            Select Contract Type
+          <Text className="text-lg font-sans-semibold uppercase tracking-[1px] text-gray-900">
+            Choose Contract Type
           </Text>
         </View>
         {selectedType && (
-          <Pressable onPress={open} className="p-1 rounded-full bg-white/20">
+          <Pressable onPress={open} className="p-1 rounded-full bg-gray-200">
             <Ionicons
               name="information-circle-sharp"
               size={22}
-              color="#e2e0e0c1"
+              color="#000000c1"
             />
           </Pressable>
         )}
@@ -63,7 +65,7 @@ export default function Index() {
                 key={type.id}
                 activeOpacity={0.7}
                 onPress={() => setSelectedType(type.id)}
-                className={`${isSelected ? "bg-black" : "bg-gray-100 "} rounded-xl p-3 text-center`}
+                className={`${isSelected ? "bg-gray-800 shadow-md" : "bg-white/30 shadow-sm"} rounded-xl p-3 text-center`}
                 style={{
                   borderWidth: 1,
                   borderColor: isSelected ? "#6b6a6ac1" : "#29282828",
@@ -75,7 +77,7 @@ export default function Index() {
                   <FontAwesome
                     name={type.emoji}
                     size={30}
-                    color={isSelected ? "#b8b6b6c1" : type.color}
+                    color={isSelected ? "#dddbdbc1" : type.color}
                   />
                 </Text>
 
@@ -89,7 +91,7 @@ export default function Index() {
                 </Text>
 
                 <Text
-                  className={` ${isSelected ? "text-white/60" : "text-black/20"}  text-[10px] mt-0.5 text-center`}
+                  className={` ${isSelected ? "text-white/60" : "text-gray-500"}  text-[10px] mt-0.5 text-center`}
                   style={{ fontFamily: "sans" }}
                 >
                   {type.description}

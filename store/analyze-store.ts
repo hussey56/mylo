@@ -56,10 +56,12 @@ export const useAnalysisStore = create<AnalysisState>((set) => ({
       // set({
       //   stage: "done",
 
-      //   result
+      //   result,
       // });
+      // console.log("Analysis result:", result);
     } catch (e) {
       set({ stage: "error", error: "Analysis failed. Please try again." });
+      console.error("Error during analysis:", e);
     }
   },
 
