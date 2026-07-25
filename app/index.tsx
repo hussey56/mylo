@@ -100,6 +100,11 @@ export default function Index() {
             );
           })}
         </View>
+        <View className="mt-7">
+          <Text className="text-base text-center font-sans-regular text-gray-500">
+            © Developed by HSK06
+          </Text>
+        </View>
       </ScrollView>
       <BottomSheet
         isVisible={isVisible}
@@ -191,6 +196,7 @@ export default function Index() {
                     selectedFile[0].uri,
                     selectedFile[0].name,
                     selectedFile[0].size!,
+                    selectedType!,
                   );
                   router.push("/(screens)/loading");
                   // setSelectedType(null);

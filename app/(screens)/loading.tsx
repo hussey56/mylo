@@ -1,5 +1,6 @@
 import { useAnalysisStore } from "@/store/analyze-store";
 import { Ionicons } from "@expo/vector-icons";
+import { router } from "expo-router";
 import { styled } from "nativewind";
 import React, { useEffect, useRef } from "react";
 import { ActivityIndicator, Animated, Easing, Text, View } from "react-native";
@@ -32,6 +33,7 @@ export default function PdfProcessingScreen({
 
   useEffect(() => {
     if (stage === "done") onComplete?.();
+    if (stage === "error") router.back();
   }, [stage, onComplete]);
 
   const getStatus = (index: number): StepStatus => {

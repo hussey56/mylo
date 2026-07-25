@@ -1,5 +1,4 @@
 import { Ionicons } from "@expo/vector-icons";
-import { router } from "expo-router";
 import React from "react";
 import { Text, TouchableOpacity, View } from "react-native";
 
@@ -9,9 +8,6 @@ const HeaderComponent = () => {
       <TouchableOpacity
         className="w-12 h-12 rounded-full  items-center justify-center"
         activeOpacity={0.9}
-        onPress={() => {
-          router.push("/(screens)/analyze");
-        }}
       >
         <Ionicons name="person-outline" size={24} color="black" />
       </TouchableOpacity>
